@@ -1,0 +1,18 @@
+name = "merqato-loyalty-pass"
+main = "src/backend/cloudflareWorker.ts"
+compatibility_date = "2025-12-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# Bind your custom domain once merqato.digital is active on your Cloudflare zone:
+# routes = [
+#   { pattern = "loyalty.merqato.digital", custom_domain = true }
+# ]
+
+# Bind your Cloudflare KV namespace ID (`npx wrangler kv namespace create LOYALTY_KV`) before `npx wrangler deploy`:
+# [[kv_namespaces]]
+# binding = "LOYALTY_KV"
+# id = "YOUR_KV_NAMESPACE_ID"

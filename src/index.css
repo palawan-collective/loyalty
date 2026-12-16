@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@import "@fontsource/open-sans/400.css";
+@import "@fontsource/open-sans/600.css";
+@import "@fontsource/open-sans/700.css";
+@import "@fontsource/open-sans-condensed/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+
+:root {
+  --brand-primary: #B60212;
+  --brand-accent: #CD7C32;
+  --font-display: "Open Sans Condensed", "Open Sans", sans-serif;
+  --font-body: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mq-paper: #F7F2EA;
+  --mq-ink: #151719;
+  --mq-slate: #24292F;
+  --mq-crimson: #B60212;
+  --mq-crimson-bright: #D6001C;
+  --mq-sand: #E7CCB1;
+  --mq-ochre: #CD7C32;
+
+  /* Light Paper mode tokens */
+  --bg-canvas: #F7F2EA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EFE7DA;
+  --text-primary: #151719;
+  --text-secondary: #464B52;
+  --text-muted: #6C727A;
+  --border-hairline: rgba(21, 23, 25, 0.12);
+}
+
+.dark {
+  /* Dark Slate / Ink default tokens */
+  --bg-canvas: #151719;
+  --bg-surface: #24292F;
+  --bg-elevated: #1D2126;
+  --text-primary: #F7F2EA;
+  --text-secondary: #D4C8B8;
+  --text-muted: #98A0AA;
+  --border-hairline: rgba(231, 204, 177, 0.14);
+}
+
+@layer base {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-editorial {
+    font-family: "Liberation Serif", Georgia, "Times New Roman", serif;
+    font-style: italic;
+  }
+
+  .font-mono-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Motion QR GPU-accelerated border aura (QR matrix itself stays 100% static) */
+@keyframes mq-orbit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mq-aura-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.015);
+  }
+}
+
+.mq-qr-ring {
+  animation: mq-orbit-spin 11s linear infinite;
+  will-change: transform;
+}
+
+.mq-qr-aura {
+  animation: mq-aura-pulse 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq-qr-ring,
+  .mq-qr-aura {
+    animation: none;
+  }
+}

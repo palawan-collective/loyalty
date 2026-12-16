@@ -1,0 +1,6 @@
+{
+  "name": "MerQato Loyalty Pass",
+  "description": "Open-source, white-label table-side NFT loyalty pass, online menu, and multi-rail payment hub built in Palawan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
